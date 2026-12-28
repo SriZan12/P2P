@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Academic report review"
+  short_description: "Check project facts, outlines, diagrams and test cases"
+  default_prompt: "Use $p2p-report to review the brief for missing facts before proposing an outline."

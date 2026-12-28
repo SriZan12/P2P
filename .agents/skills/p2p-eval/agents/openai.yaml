@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Output evaluation"
+  short_description: "Score evidence, coverage and citations by program"
+  default_prompt: "Use $p2p-eval to summarize graded cases by program and flag unmeasured items."

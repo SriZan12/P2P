@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | TU requirements"
+  short_description: "Check program rules and reconcile conflicting sources"
+  default_prompt: "Use $p2p-tu-guidelines to compare the supplied BCA and BSc CSIT requirements with page references."

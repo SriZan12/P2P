@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Local language models"
+  short_description: "Compare open weights, retrieval and adapter options"
+  default_prompt: "Use $p2p-lm to design a reproducible local model comparison for the 16 GB M4."

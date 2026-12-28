@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Student privacy"
+  short_description: "Review uploads, isolation and pilot readiness"
+  default_prompt: "Use $p2p-privacy to review the student data flow and identify unresolved release risks."

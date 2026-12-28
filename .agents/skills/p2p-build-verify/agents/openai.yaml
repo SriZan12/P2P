@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Build and verify"
+  short_description: "Test a student journey across the UI and API"
+  default_prompt: "Use $p2p-build-verify to verify the agreed student journey and distinguish live checks from mocks."

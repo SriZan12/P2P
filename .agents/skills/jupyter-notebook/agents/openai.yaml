@@ -1,0 +1,7 @@
+# P2P adapted the invocation example from openai/skills@49f948faa9258a0c61caceaf225e179651397431.
+interface:
+  display_name: "Jupyter Notebooks"
+  short_description: "Create Jupyter notebooks for experiments and tutorials"
+  icon_small: "./assets/jupyter-small.svg"
+  icon_large: "./assets/jupyter.png"
+  default_prompt: "Use $jupyter-notebook to create a Jupyter notebook for this task with clear sections, runnable cells, and concise takeaways."

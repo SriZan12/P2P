@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Change review"
+  short_description: "Review changes and prepare a founder decision"
+  default_prompt: "Use $p2p-review to review the changes against the agreed student outcome without editing files."

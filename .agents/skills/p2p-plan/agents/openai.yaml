@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Feature planning"
+  short_description: "Define acceptance cases for one student outcome"
+  default_prompt: "Use $p2p-plan to plan a small milestone with acceptance cases and no implementation."

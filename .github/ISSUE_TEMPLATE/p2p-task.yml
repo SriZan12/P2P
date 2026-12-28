@@ -1,0 +1,54 @@
+name: Student outcome
+description: Plan a small, verifiable change in the 60-day prototype.
+title: "[P2P] "
+labels: ["stage: backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: This repository is public. Use synthetic examples and opaque case IDs. Keep student files, personal details, private links, credentials and evaluation keys out of issues.
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Primary role
+      options:
+        - p2p_planning
+        - p2p_architecture
+        - p2p_development
+        - p2p_ml
+        - p2p_data
+        - p2p_verification
+        - p2p_review
+        - p2p_memory
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Student outcome and scope
+      description: Who benefits, which TU program applies, and what is excluded?
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Baseline, dependencies and estimate
+      description: Identify known behavior, source or rule versions, blocked work and estimated hands-on time.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Acceptance examples before implementation
+      value: |
+        - Positive case →
+        - Counterexample →
+        - Existing behavior to preserve →
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Demonstration and rollback
+      description: Describe the expected checks, sanitized evidence, decision needed and how to undo the change.
+    validations:
+      required: true

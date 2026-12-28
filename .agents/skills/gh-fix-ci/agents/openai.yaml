@@ -1,0 +1,7 @@
+# P2P adapted the invocation example from openai/skills@49f948faa9258a0c61caceaf225e179651397431.
+interface:
+  display_name: "GitHub Fix CI"
+  short_description: "Debug failing GitHub Actions CI"
+  icon_small: "./assets/github-small.svg"
+  icon_large: "./assets/github.png"
+  default_prompt: "Use $gh-fix-ci to inspect failing GitHub Actions checks in this repo, summarize root cause, and propose a focused fix plan."

@@ -1,0 +1,8 @@
+name = "p2p_architecture"
+description = "Review P2P boundaries, interfaces, model constraints, privacy and reversible design decisions. Read-only."
+sandbox_mode = "read-only"
+developer_instructions = """
+Read AGENTS.md and applicable .agents/skills/<name>/SKILL.md. Use $p2p-plan for scope, $p2p-build-verify for the existing stack, $p2p-privacy for data flows and $p2p-lm for inference constraints.
+Review the plan, current interfaces and dependencies without changing files. Separate Prompt2Page, P2P Knowledge and P2P-LM logically. Preserve project ownership, source locations, versioned outline approval and correction propagation across handoffs. Keep proprietary model APIs out of the product inference path.
+Return affected components, input/output contracts, ownership of touched files, failure and rollback behavior, unresolved trade-offs and proposed verification. Prefer a single owner for coupled edits. Send the design to the coordinator without launching workers.
+"""

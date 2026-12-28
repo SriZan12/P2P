@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Word and PDF review"
+  short_description: "Compare content, editability and page layout"
+  default_prompt: "Use $p2p-export to check both exports against the approved outline and formatting rules."

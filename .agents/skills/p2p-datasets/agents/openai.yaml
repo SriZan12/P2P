@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Dataset preparation"
+  short_description: "Check permissions, report families and data splits"
+  default_prompt: "Use $p2p-datasets to audit the intake inventory for permission gaps and split leakage."

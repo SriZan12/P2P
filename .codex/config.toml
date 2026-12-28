@@ -1,0 +1,29 @@
+# P2P Development Workflow v1.0. Inherit the session model and permissions.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+max_depth = 1
+
+[agents.p2p_planning]
+config_file = "agents/p2p_planning.toml"
+
+[agents.p2p_architecture]
+config_file = "agents/p2p_architecture.toml"
+
+[agents.p2p_development]
+config_file = "agents/p2p_development.toml"
+
+[agents.p2p_ml]
+config_file = "agents/p2p_ml.toml"
+
+[agents.p2p_data]
+config_file = "agents/p2p_data.toml"
+
+[agents.p2p_verification]
+config_file = "agents/p2p_verification.toml"
+
+[agents.p2p_review]
+config_file = "agents/p2p_review.toml"
+
+[agents.p2p_memory]
+config_file = "agents/p2p_memory.toml"

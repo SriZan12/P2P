@@ -1,0 +1,4 @@
+interface:
+  display_name: "P2P | Retrieval and citations"
+  short_description: "Trace claims to passages and check source scope"
+  default_prompt: "Use $p2p-retrieval to check whether the retrieved passages support each cited claim."
