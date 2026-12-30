@@ -25,6 +25,8 @@ Pass the task ID, stage, expected output, authorized inputs and files, exclusion
 
 Use one record per outcome. Public work uses a GitHub issue, its milestone and exactly one stage label. Use the additional **blocked** label with a reason when needed. For nonpublic work use the local board instead. Neither tracker automatically synchronizes or changes the other.
 
+The [proposed GitHub board mirror](board-sync.md) is disabled pending review. It covers public issue stages only. The local tracker stays separate.
+
 | Stage | Evidence to enter | Next owner |
 | --- | --- | --- |
 | [Backlog](https://github.com/SriZan12/P2P/labels/stage%3A%20backlog) | A bounded outcome or a reason to replan | Planning |
