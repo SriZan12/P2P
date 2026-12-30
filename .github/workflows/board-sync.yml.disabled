@@ -1,0 +1,47 @@
+# Review template only. See workflow/board-sync.md before activation.
+name: P2P board sync
+run-name: "Mirror issue #${{ github.event.issue.number }}"
+"on":
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+
+jobs:
+  sync:
+    if: >-
+      vars.P2P_BOARD_SYNC_ENABLED == 'true' &&
+      github.repository == 'SriZan12/P2P' && github.repository_id == '1514671179' &&
+      github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&
+      !github.event.repository.fork && !github.event.issue.pull_request &&
+      github.actor_id == '98076207' && github.event.sender.id == 98076207 &&
+      github.triggering_actor == 'SriZan12' &&
+      ((github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'stage: backlog')) ||
+       (github.event.action == 'labeled' && startsWith(github.event.label.name, 'stage: ')))
+    concurrency:
+      group: p2p-board-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    # Both environments must be configured first. Only p2p-founder requires approval.
+    environment:
+      name: >-
+        ${{ (github.event.label.name == 'stage: in progress' || github.event.label.name == 'stage: done')
+            && 'p2p-founder' || 'p2p-board' }}
+    permissions:
+      contents: read
+      issues: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out only the script at the triggering main revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: workflow/board_sync.py
+          sparse-checkout-cone-mode: false
+      - name: Reconcile and verify one issue
+        env:
+          P2P_BOARD_LANE: ${{ vars.P2P_BOARD_LANE }}
+          P2P_PROJECT_TOKEN: ${{ secrets.P2P_PROJECT_TOKEN }}
+          ISSUE_TOKEN: ${{ github.token }}
+        run: python3 -I -B -S workflow/board_sync.py
