@@ -1,0 +1,74 @@
+# Inert design only. Even if renamed, this template has no transport or success path.
+name: P2P single-issue Backlog rehearsal
+"on":
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  preflight:
+    if: >-
+      github.event_name == 'issues' && github.event.action == 'labeled' &&
+      github.repository == 'SriZan12/P2P' && github.repository_id == '1514671179' &&
+      github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&
+      toJSON(github.event.repository.fork) == 'false' && github.workflow_sha == github.sha &&
+      github.actor == 'SriZan12' && github.actor_id == '98076207' &&
+      github.triggering_actor == 'SriZan12' && github.event.sender.id == 98076207 &&
+      github.run_attempt == '1' && !github.event.issue.pull_request &&
+      github.event.issue.user.id == 98076207 && github.event.issue.state == 'open' &&
+      github.event.label.name == 'stage: backlog' && !github.event.issue.labels[2] &&
+      contains(github.event.issue.labels.*.name, 'p2p:sync-test') &&
+      contains(github.event.issue.labels.*.name, 'stage: backlog') &&
+      vars.P2P_BOARD_SYNC_TEST_ENABLED == 'true' &&
+      (vars.P2P_BOARD_SYNC_ENABLED == '' || vars.P2P_BOARD_SYNC_ENABLED == 'false') &&
+      (vars.P2P_BOARD_VALIDATION_ENABLED == '' || vars.P2P_BOARD_VALIDATION_ENABLED == 'false') &&
+      vars.P2P_BOARD_TEST_ISSUE_NUMBER != '' && vars.P2P_BOARD_TEST_ISSUE_NODE_ID != '' &&
+      vars.P2P_BOARD_TEST_EXPIRES_AT != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check the exact issue binding and UTC deadline
+        shell: bash
+        env:
+          TEST_ENABLED: ${{ vars.P2P_BOARD_SYNC_TEST_ENABLED }}
+          SYNC_ENABLED: ${{ vars.P2P_BOARD_SYNC_ENABLED }}
+          VALIDATION_ENABLED: ${{ vars.P2P_BOARD_VALIDATION_ENABLED }}
+          NUMBER: ${{ vars.P2P_BOARD_TEST_ISSUE_NUMBER }}
+          NODE: ${{ vars.P2P_BOARD_TEST_ISSUE_NODE_ID }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NODE: ${{ github.event.issue.node_id }}
+          EXPIRES: ${{ vars.P2P_BOARD_TEST_EXPIRES_AT }}
+        run: |
+          set -eu
+          [[ -z "${RUNNER_DEBUG:-}" && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          # Actions string comparisons ignore case. Require literal switches here.
+          [[ "$TEST_ENABLED" == true ]]
+          [[ -z "$SYNC_ENABLED" || "$SYNC_ENABLED" == false ]]
+          [[ -z "$VALIDATION_ENABLED" || "$VALIDATION_ENABLED" == false ]]
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ && "$NUMBER" == "$ISSUE_NUMBER" ]]
+          [[ "$NODE" =~ ^I_[A-Za-z0-9_-]{1,120}$ && "$NODE" == "$ISSUE_NODE" ]]
+          [[ "$EXPIRES" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]
+          deadline=$(date -u -d "$EXPIRES" +%s 2>/dev/null)
+          now=$(date -u +%s)
+          (( now < deadline && deadline <= now + 900 ))
+
+  founder:
+    needs: preflight
+    environment: p2p-founder
+    concurrency:
+      group: p2p-board-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Stop after the proposed approval boundary
+        env:
+          LANE: ${{ vars.P2P_BOARD_LANE }}
+        run: |
+          set -eu
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test -z "${RUNNER_DEBUG:-}"
+          test "$LANE" = p2p-founder
+          echo "::error::Offline design only. No live operation exists."
+          exit 1
