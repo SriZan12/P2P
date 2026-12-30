@@ -1,0 +1,61 @@
+# Inert review template. See workflow/board-validation.md.
+name: P2P board read-only validation
+"on":
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  authorize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Reject unauthorized dispatches before selecting an environment
+        env:
+          ALLOWED: >-
+            ${{ github.event_name == 'workflow_dispatch' && github.run_attempt == '1' &&
+                vars.P2P_BOARD_VALIDATION_ENABLED == 'true' &&
+                (vars.P2P_BOARD_SYNC_ENABLED == '' || vars.P2P_BOARD_SYNC_ENABLED == 'false') &&
+                github.repository == 'SriZan12/P2P' && github.repository_id == '1514671179' &&
+                github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&
+                toJSON(github.event.repository.fork) == 'false' &&
+                github.actor_id == '98076207' && github.event.sender.id == 98076207 &&
+                github.actor == 'SriZan12' && github.triggering_actor == 'SriZan12' &&
+                github.workflow_sha == github.sha && !runner.debug }}
+        run: test "$ALLOWED" = true
+
+  validate:
+    needs: authorize
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [p2p-board, p2p-founder]
+    environment: ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Reject a job-only rerun, debug logging or the wrong lane
+        env:
+          EXPECTED_LANE: ${{ matrix.lane }}
+          P2P_BOARD_LANE: ${{ vars.P2P_BOARD_LANE }}
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test -z "${RUNNER_DEBUG:-}"
+          test "$P2P_BOARD_LANE" = "$EXPECTED_LANE"
+      - name: Check out only the validator at the dispatched revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: workflow/board_validate.py
+          sparse-checkout-cone-mode: false
+      - name: Verify board metadata with one fixed query
+        env:
+          EXPECTED_LANE: ${{ matrix.lane }}
+          P2P_BOARD_LANE: ${{ vars.P2P_BOARD_LANE }}
+          P2P_BOARD_VALIDATION_ENABLED: ${{ vars.P2P_BOARD_VALIDATION_ENABLED }}
+          P2P_BOARD_SYNC_ENABLED: ${{ vars.P2P_BOARD_SYNC_ENABLED }}
+          P2P_PROJECT_TOKEN: ${{ secrets.P2P_PROJECT_TOKEN }}
+        run: python3 -I -B -S workflow/board_validate.py
