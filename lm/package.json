@@ -1,0 +1,22 @@
+{
+  "name": "p2p-lm-baseline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "prepareModel": "node weights.mjs",
+    "baseline": "node run.mjs"
+  },
+  "dependencies": {
+    "node-llama-cpp": "3.22.5",
+    "tripilot-model-qwen-part-1": "0.1.0-alpha.1",
+    "tripilot-model-qwen-part-2": "0.1.0-alpha.1",
+    "tripilot-model-qwen-part-3": "0.1.0-alpha.1",
+    "tripilot-model-qwen-part-4": "0.1.0-alpha.1",
+    "tripilot-model-qwen-part-5": "0.1.0-alpha.1"
+  }
+}

@@ -1,6 +1,6 @@
 # Prompt2Page · Development Workflow v1.0
 
-Prompt2Page aims to help TU BCA and BSc CSIT students prepare evidence-backed major project reports. This repository contains the engineering workflow, eight on-demand Codex roles and thirteen project skills. Application development is a separate step.
+Prompt2Page aims to help TU BCA and BSc CSIT students prepare evidence-backed major project reports. Try the [Week 1 draft review](DAY7.md) or learn how to [select a CSV run](DAY6.md) or [enter a log manually](DAY4.md). The [local model](DAY3.md) can suggest wording for Results. This repository also contains the engineering workflow, eight on-demand Codex roles and thirteen project skills.
 
 [Operating guide](workflow/README.md) · [Skill directory](AGENTS.md) · [Milestones](https://github.com/SriZan12/P2P/milestones) · [CI runs](https://github.com/SriZan12/P2P/actions/workflows/workflow-checks.yml)
 
