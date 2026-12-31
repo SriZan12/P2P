@@ -1,0 +1,217 @@
+{
+  "checkpoint": {
+    "name": "Qwen3-0.6B",
+    "quantization": "Q4_K_M",
+    "source": "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf",
+    "bytes": 396705472,
+    "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "packageVersion": "0.1.0-alpha.1"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "binding": "node-llama-cpp",
+    "version": "3.22.5",
+    "llamaCpp": {
+      "repo": "ggml-org/llama.cpp",
+      "release": "v1.0.0"
+    },
+    "os": "linux",
+    "arch": "x64",
+    "gpu": false,
+    "gpuLayers": 0
+  },
+  "experiment": {
+    "promptVersion": "results-v1",
+    "promptSha256": "9c41535df6585748250468a7373cb7012748c5398f47f9d999c21da26e5df961",
+    "template": "Qwen3 single turn, thinking disabled",
+    "context": {
+      "contextSize": 1024,
+      "threads": 4,
+      "sequences": 1
+    },
+    "decoding": {
+      "temperature": 0,
+      "seed": 42,
+      "maxTokens": 64,
+      "repeatPenalty": false,
+      "disableContextShift": true
+    },
+    "passes": 2
+  },
+  "timings": {
+    "verificationMs": 579.9,
+    "runtimeInitMs": 393.7,
+    "loadMs": 1235.6,
+    "peakProcessMiB": 995.1
+  },
+  "samples": [
+    {
+      "id": "bca-01",
+      "program": "BCA",
+      "pass": 1,
+      "response": "The median booking response time was 420 milliseconds.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 12,
+      "contextSetupMs": 260.4,
+      "firstTokenMs": 298.3,
+      "generationMs": 607.2,
+      "totalMs": 867.6,
+      "decodeTokensPerSecond": 35.6
+    },
+    {
+      "id": "bca-02",
+      "program": "BCA",
+      "pass": 1,
+      "response": "The library app reserves study rooms. The median booking response time is unknown.",
+      "stopReason": "eogToken",
+      "inputTokens": 87,
+      "outputTokens": 15,
+      "contextSetupMs": 55.7,
+      "firstTokenMs": 275.8,
+      "generationMs": 660.1,
+      "totalMs": 715.8,
+      "decodeTokensPerSecond": 36.4
+    },
+    {
+      "id": "bca-03",
+      "program": "BCA",
+      "pass": 1,
+      "response": "The median booking response time was 385 milliseconds.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 12,
+      "contextSetupMs": 51,
+      "firstTokenMs": 285.4,
+      "generationMs": 589.9,
+      "totalMs": 640.9,
+      "decodeTokensPerSecond": 36.1
+    },
+    {
+      "id": "csit-01",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "The audio filter reduces background noise, resulting in a signal-to-noise ratio of 18 dB.",
+      "stopReason": "eogToken",
+      "inputTokens": 94,
+      "outputTokens": 21,
+      "contextSetupMs": 51.7,
+      "firstTokenMs": 290,
+      "generationMs": 820.4,
+      "totalMs": 872.1,
+      "decodeTokensPerSecond": 37.7
+    },
+    {
+      "id": "csit-02",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "The audio filter reduces background noise, with the output signal-to-noise ratio being unknown.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 18,
+      "contextSetupMs": 137.3,
+      "firstTokenMs": 293.6,
+      "generationMs": 761.7,
+      "totalMs": 899,
+      "decodeTokensPerSecond": 36.3
+    },
+    {
+      "id": "csit-03",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "The output signal-to-noise ratio was 23 dB.",
+      "stopReason": "eogToken",
+      "inputTokens": 94,
+      "outputTokens": 13,
+      "contextSetupMs": 61.1,
+      "firstTokenMs": 293,
+      "generationMs": 603.8,
+      "totalMs": 664.9,
+      "decodeTokensPerSecond": 38.6
+    },
+    {
+      "id": "bca-01",
+      "program": "BCA",
+      "pass": 2,
+      "response": "The median booking response time was 420 milliseconds.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 12,
+      "contextSetupMs": 54.8,
+      "firstTokenMs": 346.8,
+      "generationMs": 665.5,
+      "totalMs": 720.3,
+      "decodeTokensPerSecond": 34.5
+    },
+    {
+      "id": "bca-02",
+      "program": "BCA",
+      "pass": 2,
+      "response": "The library app reserves study rooms. The median booking response time is unknown.",
+      "stopReason": "eogToken",
+      "inputTokens": 87,
+      "outputTokens": 15,
+      "contextSetupMs": 52.3,
+      "firstTokenMs": 269.4,
+      "generationMs": 657.9,
+      "totalMs": 710.2,
+      "decodeTokensPerSecond": 36
+    },
+    {
+      "id": "bca-03",
+      "program": "BCA",
+      "pass": 2,
+      "response": "The median booking response time was 385 milliseconds.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 12,
+      "contextSetupMs": 56.5,
+      "firstTokenMs": 281.1,
+      "generationMs": 576.6,
+      "totalMs": 633.1,
+      "decodeTokensPerSecond": 37.2
+    },
+    {
+      "id": "csit-01",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "The audio filter reduces background noise, resulting in a signal-to-noise ratio of 18 dB.",
+      "stopReason": "eogToken",
+      "inputTokens": 94,
+      "outputTokens": 21,
+      "contextSetupMs": 81.2,
+      "firstTokenMs": 333.9,
+      "generationMs": 1331.9,
+      "totalMs": 1413.1,
+      "decodeTokensPerSecond": 20
+    },
+    {
+      "id": "csit-02",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "The audio filter reduces background noise, with the output signal-to-noise ratio being unknown.",
+      "stopReason": "eogToken",
+      "inputTokens": 91,
+      "outputTokens": 18,
+      "contextSetupMs": 131.5,
+      "firstTokenMs": 389,
+      "generationMs": 897.7,
+      "totalMs": 1029.2,
+      "decodeTokensPerSecond": 33.4
+    },
+    {
+      "id": "csit-03",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "The output signal-to-noise ratio was 23 dB.",
+      "stopReason": "eogToken",
+      "inputTokens": 94,
+      "outputTokens": 13,
+      "contextSetupMs": 93.4,
+      "firstTokenMs": 318.8,
+      "generationMs": 919.2,
+      "totalMs": 1012.6,
+      "decodeTokensPerSecond": 20
+    }
+  ]
+}

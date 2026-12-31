@@ -1,0 +1,42 @@
+{
+  "name": "prompt2page",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:offline": "tsc -b && node tools/offline.js",
+    "start": "vite preview",
+    "start:local": "node tools/local-results.mjs",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test test/browser.spec.js test/results.spec.js test/intake.spec.js --workers=1",
+    "test:local": "playwright test test/local-model.spec.js --workers=1"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/lora": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@xmldom/xmldom": "0.8.15",
+    "docx": "^9.21.0",
+    "express": "^5.3.0",
+    "jspdf": "^4.2.1",
+    "jszip": "3.10.2",
+    "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

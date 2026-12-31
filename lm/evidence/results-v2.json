@@ -1,0 +1,217 @@
+{
+  "checkpoint": {
+    "name": "Qwen3-0.6B",
+    "quantization": "Q4_K_M",
+    "source": "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf",
+    "bytes": 396705472,
+    "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "packageVersion": "0.1.0-alpha.1"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "binding": "node-llama-cpp",
+    "version": "3.22.5",
+    "llamaCpp": {
+      "repo": "ggml-org/llama.cpp",
+      "release": "v1.0.0"
+    },
+    "os": "linux",
+    "arch": "x64",
+    "gpu": false,
+    "gpuLayers": 0
+  },
+  "experiment": {
+    "promptVersion": "results-v2",
+    "promptSha256": "96aade6a6bfade01d81e9846f2248e50c81b42eec1a05a0693ea686a009d0467",
+    "template": "Qwen3 single turn, thinking disabled",
+    "context": {
+      "contextSize": 1024,
+      "threads": 4,
+      "sequences": 1
+    },
+    "decoding": {
+      "temperature": 0,
+      "seed": 42,
+      "maxTokens": 64,
+      "repeatPenalty": false,
+      "disableContextShift": true
+    },
+    "passes": 2
+  },
+  "timings": {
+    "verificationMs": 1170.4,
+    "runtimeInitMs": 344.7,
+    "loadMs": 1358.5,
+    "peakProcessMiB": 997.4
+  },
+  "samples": [
+    {
+      "id": "bca-01",
+      "program": "BCA",
+      "pass": 1,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 12,
+      "contextSetupMs": 236.1,
+      "firstTokenMs": 377.4,
+      "generationMs": 829.1,
+      "totalMs": 1065.2,
+      "decodeTokensPerSecond": 24.4
+    },
+    {
+      "id": "bca-02",
+      "program": "BCA",
+      "pass": 1,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 124,
+      "outputTokens": 12,
+      "contextSetupMs": 62.6,
+      "firstTokenMs": 374.1,
+      "generationMs": 694.3,
+      "totalMs": 756.9,
+      "decodeTokensPerSecond": 34.3
+    },
+    {
+      "id": "bca-03",
+      "program": "BCA",
+      "pass": 1,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 12,
+      "contextSetupMs": 76.5,
+      "firstTokenMs": 480.8,
+      "generationMs": 882.4,
+      "totalMs": 958.9,
+      "decodeTokensPerSecond": 27.4
+    },
+    {
+      "id": "csit-01",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "What was the signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 131,
+      "outputTokens": 13,
+      "contextSetupMs": 58.8,
+      "firstTokenMs": 402.4,
+      "generationMs": 736,
+      "totalMs": 794.8,
+      "decodeTokensPerSecond": 36
+    },
+    {
+      "id": "csit-02",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "What was the output signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 14,
+      "contextSetupMs": 75.7,
+      "firstTokenMs": 388.6,
+      "generationMs": 772.4,
+      "totalMs": 848.2,
+      "decodeTokensPerSecond": 33.9
+    },
+    {
+      "id": "csit-03",
+      "program": "BSc CSIT",
+      "pass": 1,
+      "response": "What was the signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 131,
+      "outputTokens": 13,
+      "contextSetupMs": 58.3,
+      "firstTokenMs": 434.7,
+      "generationMs": 789.8,
+      "totalMs": 848.2,
+      "decodeTokensPerSecond": 33.8
+    },
+    {
+      "id": "bca-01",
+      "program": "BCA",
+      "pass": 2,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 12,
+      "contextSetupMs": 107.9,
+      "firstTokenMs": 381.6,
+      "generationMs": 700.6,
+      "totalMs": 808.5,
+      "decodeTokensPerSecond": 34.5
+    },
+    {
+      "id": "bca-02",
+      "program": "BCA",
+      "pass": 2,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 124,
+      "outputTokens": 12,
+      "contextSetupMs": 113.1,
+      "firstTokenMs": 428,
+      "generationMs": 738.7,
+      "totalMs": 851.7,
+      "decodeTokensPerSecond": 35.4
+    },
+    {
+      "id": "bca-03",
+      "program": "BCA",
+      "pass": 2,
+      "response": "What was the median booking response time of the library app?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 12,
+      "contextSetupMs": 61.4,
+      "firstTokenMs": 357.9,
+      "generationMs": 681.6,
+      "totalMs": 743,
+      "decodeTokensPerSecond": 34
+    },
+    {
+      "id": "csit-01",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "What was the signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 131,
+      "outputTokens": 13,
+      "contextSetupMs": 70,
+      "firstTokenMs": 400.2,
+      "generationMs": 770.2,
+      "totalMs": 840.2,
+      "decodeTokensPerSecond": 32.4
+    },
+    {
+      "id": "csit-02",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "What was the output signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 128,
+      "outputTokens": 14,
+      "contextSetupMs": 54.1,
+      "firstTokenMs": 362.1,
+      "generationMs": 766.2,
+      "totalMs": 820.3,
+      "decodeTokensPerSecond": 32.2
+    },
+    {
+      "id": "csit-03",
+      "program": "BSc CSIT",
+      "pass": 2,
+      "response": "What was the signal-to-noise ratio of the audio filter?",
+      "stopReason": "eogToken",
+      "inputTokens": 131,
+      "outputTokens": 13,
+      "contextSetupMs": 56.3,
+      "firstTokenMs": 415.4,
+      "generationMs": 797,
+      "totalMs": 853.3,
+      "decodeTokensPerSecond": 31.4
+    }
+  ]
+}

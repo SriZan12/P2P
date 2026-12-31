@@ -1,0 +1,7 @@
+program,case_id,metric,item_id,outcome
+BCA,bca-01,coverage,measurement,pass
+BCA,bca-02,clarification,question,fail
+BCA,bca-03,coverage,measurement,pass
+BSc CSIT,csit-01,coverage,measurement,pass
+BSc CSIT,csit-02,clarification,question,pass
+BSc CSIT,csit-03,coverage,measurement,pass
